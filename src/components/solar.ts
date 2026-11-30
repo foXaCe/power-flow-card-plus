@@ -61,7 +61,7 @@ export const solarElement = (
       ${generalSecondarySpan(main.hass, main, config, templatesObj, solar, "solar")}
       ${solar.icon !== " " ? html` <ha-icon id="solar-icon" .icon=${solar.icon} />` : null}
       ${
-        (solar.state.total || 0) > 0
+        (solar.state.total || 0) > 0 || config.entities.solar?.display_zero_state === true
           ? html` <span class="solar">
               ${displayValue(main.hass, config, solar.state.total, {
                 unit: solar.state.unit,

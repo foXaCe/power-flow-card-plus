@@ -113,7 +113,8 @@ export const gridElement = (
       ${generalSecondarySpan(main.hass, main, config, templatesObj, grid, "grid")}
       ${grid.icon !== " " ? html` <ha-icon id="grid-icon" .icon=${grid.icon} />` : null}
       ${
-        (grid.state.toGrid ?? 0) > 0 &&
+        // Zero is hidden unless two_way is set explicitly (#284).
+        ((grid.state.toGrid ?? 0) > 0 || entities.grid?.display_state === "two_way") &&
         (entities.grid?.display_state === "two_way" ||
           entities.grid?.display_state === undefined ||
           (entities.grid?.display_state === "one_way_no_zero" && (grid.state.toGrid ?? 0) > 0) ||
@@ -145,7 +146,7 @@ export const gridElement = (
           : null
       }
       ${
-        (grid.state.fromGrid ?? 0) > 0 &&
+        ((grid.state.fromGrid ?? 0) > 0 || entities.grid?.display_state === "two_way") &&
         (((entities.grid?.display_state === "two_way" ||
           entities.grid?.display_state === undefined ||
           (entities.grid?.display_state === "one_way_no_zero" && (grid.state.fromGrid ?? 0) > 0) ||

@@ -4,6 +4,7 @@ import { HomeAssistant } from "@/ha";
 import { PowerFlowCardPlusConfig, CustomPositions, CirclePosition } from "../power-flow-card-plus-config";
 import { loadHaForm } from "./utils/loadHAForm";
 import { customPositionsSchema } from "./schema/custom_positions";
+import { clearStoredPositions } from "../utils/positionsStorage";
 
 type LocalizeFn = (key: string) => string;
 
@@ -146,6 +147,8 @@ export class CustomPositionsEditor extends LitElement {
     const baseConfig = (this.config ?? {}) as PowerFlowCardPlusConfig;
     const newConfig: PowerFlowCardPlusConfig = { ...baseConfig };
     delete newConfig.custom_positions;
+    // Positions dragged in this browser would otherwise still apply (#284).
+    clearStoredPositions(baseConfig);
     this._fireChanged(newConfig);
   };
 

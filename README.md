@@ -360,7 +360,8 @@ they update instead of jittering.
 
 - **Individual devices are not currently displayed** - The `individual` config (up to 4 devices) is still accepted, and its data still feeds home accounting (e.g. `home.subtract_individual` and total-consumption math). However, the individual-device **circles are not rendered** at the moment: that rendering was disconnected during the move to the absolute-positioning / drag layout and a redesign is pending. Tracking + options in [`plans/004-individual-devices-analysis.md`](plans/004-individual-devices-analysis.md).
 - **Power values only** - The card displays instantaneous power (W/kW), not accumulated energy (kWh). For energy values, see [Energy Flow Card Plus](https://github.com/flixlix/energy-flow-card-plus)
-- **Dragged positions are stored per browser** - With `enable_drag: true`, circles can be moved by dragging; positions are kept in that browser's localStorage and win over `custom_positions`. Without it, circles cannot be dragged, positions dragged earlier are kept, and `custom_positions` wins
+- **Dragged positions are stored per browser** - With `enable_drag: true`, circles can be moved by dragging; positions are kept in that browser's localStorage and win over `custom_positions`. Without it, circles cannot be dragged, positions dragged earlier are kept, and `custom_positions` wins. Only the dragged circle is stored, and the **Default** button of the positions editor also clears what is stored in that browser
+- **Zero values are hidden** - A circle shows no value at 0 W. Set `display_zero_state: true` on `solar`, or `display_state: two_way` on `grid` or `battery`, to show 0 W
 - **Arrow customization partial** - Currently 3 of 7 possible arrow paths are customizable (solar-to-home, grid-to-home, solar-to-export)
 
 ---

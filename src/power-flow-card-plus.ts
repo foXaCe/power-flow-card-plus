@@ -13,8 +13,9 @@ import { selfSufficiencyElement } from "./components/self-sufficiency";
 import { dashboardLinkElement } from "./components/misc/dashboard_link";
 import { solarElement } from "./components/solar";
 import { handleAction } from "./ha/panels/lovelace/common/handle-action";
-import { PowerFlowCardPlusConfig } from "./power-flow-card-plus-config";
+import { CustomPositions, PowerFlowCardPlusConfig } from "./power-flow-card-plus-config";
 import { cardConfigStruct } from "./power-flow-card-plus-config-schema";
+import { loadStoredPositions, storePosition } from "./utils/positionsStorage";
 import { getBatteryInState, getBatteryOutState, getBatteryStateOfCharge } from "./states/raw/battery";
 import { getGridConsumptionState, getGridProductionState, getGridSecondaryState } from "./states/raw/grid";
 import { getHomeSecondaryState } from "./states/raw/home";
@@ -1072,24 +1073,14 @@ export class PowerFlowCardPlus extends LitElement {
           [configKey]: { left: override.left, top: override.top },
         },
       };
-      // Sauvegarder dans localStorage (config par appareil)
-      this._saveToLocalStorage();
+      // Only the dragged circle is stored, so the YAML positions keep applying to the others.
+      storePosition(this._config, configKey as keyof CustomPositions, { left: override.left, top: override.top });
     }
 
     this._draggedElement = null;
     this._dragPositionOverride = undefined;
     this._activeDragHandlers = undefined;
     this._dragOrigin = undefined;
-  }
-
-  private get _storageKey(): string {
-    if (!this._config) return "power-flow-card-plus-positions:default";
-    const gridEntity = this._config.entities?.grid?.entity;
-    const solarEntity = this._config.entities?.solar?.entity;
-    const gridSig = typeof gridEntity === "string" ? gridEntity : gridEntity?.consumption || gridEntity?.production || "";
-    const solarSig = typeof solarEntity === "string" ? solarEntity : "";
-    const sig = this._config.title || [gridSig, solarSig].filter(Boolean).join("|") || "default";
-    return `power-flow-card-plus-positions:${sig}`;
   }
 
   private _safeStateNumber(entityId?: string): number {
@@ -1100,32 +1091,18 @@ export class PowerFlowCardPlus extends LitElement {
     return Number.isFinite(n) ? n : 0;
   }
 
-  private _saveToLocalStorage() {
-    // Sauvegarder les positions dans localStorage pour config par appareil
-    if (this._config.custom_positions) {
-      localStorage.setItem(this._storageKey, JSON.stringify(this._config.custom_positions));
-    }
-  }
-
   private _loadFromLocalStorage() {
-    // Charger les positions depuis localStorage
-    const saved = localStorage.getItem(this._storageKey);
-    if (saved) {
-      try {
-        const positions = JSON.parse(saved);
-        // Avoid mutating the external Lovelace config: replace _config with a new object
-        this._config = {
-          ...this._config,
-          // Sans drag, le YAML prime : une position déplacée par accident avec une
-          // version antérieure ne doit plus le masquer (#284).
-          custom_positions: this._config.enable_drag
-            ? { ...this._config.custom_positions, ...positions }
-            : { ...positions, ...this._config.custom_positions },
-        };
-      } catch (e) {
-        console.error("Error loading positions from localStorage:", e);
-      }
-    }
+    const positions = loadStoredPositions(this._config);
+    if (!positions || !this._config) return;
+    // Avoid mutating the external Lovelace config: replace _config with a new object
+    this._config = {
+      ...this._config,
+      // Sans drag, le YAML prime : une position déplacée par accident avec une
+      // version antérieure ne doit plus le masquer (#284).
+      custom_positions: this._config.enable_drag
+        ? { ...this._config.custom_positions, ...positions }
+        : { ...positions, ...this._config.custom_positions },
+    };
   }
 
   static styles = styles;
