@@ -66,6 +66,11 @@ export const cardConfigStruct = assign(
     daily_export_energy_entity: optional(string()),
     daily_export_price: optional(number()),
     daily_export_decimals: optional(number()),
+    show_self_sufficiency: optional(boolean()),
+    // Added by Home Assistant: card size and visibility in sections views.
+    grid_options: optional(any()),
+    layout_options: optional(any()),
+    visibility: optional(any()),
     custom_positions: optional(
       object({
         solar: optional(object({ top: optional(number()), left: optional(number()) })),
@@ -74,6 +79,7 @@ export const cardConfigStruct = assign(
         battery: optional(object({ top: optional(number()), left: optional(number()) })),
         daily_cost: optional(object({ top: optional(number()), left: optional(number()) })),
         daily_export: optional(object({ top: optional(number()), left: optional(number()) })),
+        self_sufficiency: optional(object({ top: optional(number()), left: optional(number()) })),
       })
     ),
     arrows: optional(

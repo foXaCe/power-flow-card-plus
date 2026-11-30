@@ -144,7 +144,8 @@ export const batteryElement = (
           : null
       }
       ${
-        battery.state.toBattery > 0 &&
+        // Zero is hidden unless two_way is set explicitly (#284).
+        (battery.state.toBattery > 0 || entities.battery?.display_state === "two_way") &&
         (entities.battery?.display_state === "two_way" ||
           entities.battery?.display_state === undefined ||
           (entities.battery?.display_state === "one_way_no_zero" && battery.state.toBattery > 0) ||
@@ -175,7 +176,7 @@ export const batteryElement = (
           : ""
       }
       ${
-        battery.state.fromBattery > 0 &&
+        (battery.state.fromBattery > 0 || entities.battery?.display_state === "two_way") &&
         (entities.battery?.display_state === "two_way" ||
           entities.battery?.display_state === undefined ||
           (entities.battery?.display_state === "one_way_no_zero" && battery.state.fromBattery > 0) ||

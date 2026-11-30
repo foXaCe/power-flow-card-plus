@@ -133,5 +133,7 @@ export const cardConfigStruct = type({
   // HA-internal fields propagated by Lovelace.
   view_layout: optional(any()),
   layout_options: optional(any()),
+  grid_options: optional(any()),
+  visibility: optional(any()),
   theme: optional(string()),
 });
