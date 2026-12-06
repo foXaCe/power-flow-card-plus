@@ -226,10 +226,10 @@ importers:
         version: 8.1.5
       '@babel/eslint-parser':
         specifier: ^8.0.0
-        version: 8.1.2(@babel/core@8.1.5)(eslint@10.16.0(supports-color@8.1.1))
+        version: 8.1.5(@babel/core@8.1.5)(eslint@10.16.0(supports-color@8.1.1))
       '@babel/eslint-plugin':
         specifier: ^8.0.0
-        version: 8.1.0(@babel/core@8.1.5)(@babel/eslint-parser@8.1.2(@babel/core@8.1.5)(eslint@10.16.0(supports-color@8.1.1)))(eslint@10.16.0(supports-color@8.1.1))
+        version: 8.1.5(@babel/core@8.1.5)(@babel/eslint-parser@8.1.5(@babel/core@8.1.5)(eslint@10.16.0(supports-color@8.1.1)))(eslint@10.16.0(supports-color@8.1.1))
       '@babel/preset-env':
         specifier: ^8.0.0
         version: 8.1.5(@babel/core@8.1.5)
@@ -304,7 +304,7 @@ importers:
         version: 3.1.0(eslint@10.16.0(supports-color@8.1.1))
       globals:
         specifier: ^17.6.0
-        version: 17.14.0
+        version: 17.15.0
       husky:
         specifier: ^9.1.7
         version: 9.1.7
@@ -387,15 +387,15 @@ packages:
     resolution: {integrity: sha512-dBFtRw4siLWYIs59nSIwq8aCVjAADJa1Y/J26p1Wo5DOn0dZP946eXqHcqG3+vsHPF7qsJNLHBkRvzB9nOW23w==}
     engines: {node: ^22.18.0 || >=24.11.0}
 
-  '@babel/eslint-parser@8.1.2':
-    resolution: {integrity: sha512-oyB1a5JmJz/Hrw7Qy6c47uAemiD3irqyVyPwGsdzdw7XpdCtKCkmEJqtHnqRSrxiptVJoccrAxU+iDMs9zgeIg==}
+  '@babel/eslint-parser@8.1.5':
+    resolution: {integrity: sha512-valPAUdNCdijlV2TcRZeA+d5e1Q4F8yqEX8xNV//Qe11l7QVdiSCq1Pj3Ey874MLzWpYQuWCNwG8TboC3jIDFw==}
     engines: {node: ^22.18.0 || >=24.11.0}
     peerDependencies:
       '@babel/core': ^8.0.0
       eslint: ^9.0.0 || ^10.0.0
 
-  '@babel/eslint-plugin@8.1.0':
-    resolution: {integrity: sha512-LLDd+wOHbRT4ghljq9VWBpARTdOXZ3MLAtKQjXQiPgeOPKzGFjK9jhgCIR2BfaqztPay+9Ry3jcRR7jjjj0DDQ==}
+  '@babel/eslint-plugin@8.1.5':
+    resolution: {integrity: sha512-MSfdrJnW/MpWOPF9cwjQs7vdsiEt7p5NiIotZcO8Ts0HFh0kPyuPJCH/D1mKpHh1hbKOVPxFCP7MsYcTYzybbQ==}
     engines: {node: ^22.18.0 || >=24.11.0}
     peerDependencies:
       '@babel/core': ^8.0.0
@@ -2771,8 +2771,8 @@ packages:
     resolution: {integrity: sha512-c/c15i26VrJ4IRt5Z89DnIzCGDn9EcebibhAOjw5ibqEHsE1wLUgkPn9RDmNcUKyU87GeaL633nyJ+pplFR2ZQ==}
     engines: {node: '>=18'}
 
-  globals@17.14.0:
-    resolution: {integrity: sha512-UtdkTVyAJePQv0J2M9Xe4L0ruNSDV314XiIJsADI2Zf40bcdAonE/D/OhAU8AT99oij9mhLByb+NvA3QWZYgCg==}
+  globals@17.15.0:
+    resolution: {integrity: sha512-OyBOdPnzu9B2lFpums9/4wcyNHx4haAxY2X5PgO9LqCvXJgKYMMr/1y4TU7om/vTy4eYqRsVes1ZTJEJYKap8Q==}
     engines: {node: '>=18'}
 
   graceful-fs@4.2.10:
@@ -4474,7 +4474,7 @@ snapshots:
       obug: 3.0.0
       verkit: 0.5.0
 
-  '@babel/eslint-parser@8.1.2(@babel/core@8.1.5)(eslint@10.16.0(supports-color@8.1.1))':
+  '@babel/eslint-parser@8.1.5(@babel/core@8.1.5)(eslint@10.16.0(supports-color@8.1.1))':
     dependencies:
       '@babel/core': 8.1.5
       eslint: 10.16.0(supports-color@8.1.1)
@@ -4482,10 +4482,10 @@ snapshots:
       eslint-visitor-keys: 5.0.1
       verkit: 0.5.0
 
-  '@babel/eslint-plugin@8.1.0(@babel/core@8.1.5)(@babel/eslint-parser@8.1.2(@babel/core@8.1.5)(eslint@10.16.0(supports-color@8.1.1)))(eslint@10.16.0(supports-color@8.1.1))':
+  '@babel/eslint-plugin@8.1.5(@babel/core@8.1.5)(@babel/eslint-parser@8.1.5(@babel/core@8.1.5)(eslint@10.16.0(supports-color@8.1.1)))(eslint@10.16.0(supports-color@8.1.1))':
     dependencies:
       '@babel/core': 8.1.5
-      '@babel/eslint-parser': 8.1.2(@babel/core@8.1.5)(eslint@10.16.0(supports-color@8.1.1))
+      '@babel/eslint-parser': 8.1.5(@babel/core@8.1.5)(eslint@10.16.0(supports-color@8.1.1))
       eslint: 10.16.0(supports-color@8.1.1)
 
   '@babel/generator@7.29.16':
@@ -7143,7 +7143,7 @@ snapshots:
 
   globals@16.5.0: {}
 
-  globals@17.14.0: {}
+  globals@17.15.0: {}
 
   graceful-fs@4.2.10: {}
 
