@@ -203,7 +203,7 @@ importers:
         version: 7.4.47
       home-assistant-js-websocket:
         specifier: ^9.6.0
-        version: 9.10.0
+        version: 9.11.0
       lit:
         specifier: ^3.3.3
         version: 3.3.3
@@ -2759,8 +2759,8 @@ packages:
   highlight.js@10.7.3:
     resolution: { integrity: sha512-tzcUFauisWKNHaRkN4Wjl/ZA07gENAjFl3J/c480dprkGTg5EQstgaNFqBfUqCq54kZRIEcreTsAgF/m2quD7A== }
 
-  home-assistant-js-websocket@9.10.0:
-    resolution: { integrity: sha512-ZKRsTq9PGfggGOzNdP1rHVIa1gBqgtr48LbKP6CoObbwFhdFAnVvKZsZjBv2FTAadF8LTsc5VQ0cu2y7GakrkA== }
+  home-assistant-js-websocket@9.11.0:
+    resolution: { integrity: sha512-LgLG7F44z16VNIjKR83aBcOnOwuCAHI1GXWRjyJRXdM7ZLP0UUtL9iOxx2wiVYFxLEma6FxRGqUvKMGqCsylbw== }
 
   hook-std@4.0.0:
     resolution: { integrity: sha512-IHI4bEVOt3vRUDJ+bFA9VUJlo7SzvFARPNLw75pqSmAOP2HmTWfFJtPvLBrDrlgjEYXY9zs7SFdHPQaJShkSCQ== }
@@ -7045,7 +7045,7 @@ snapshots:
 
   highlight.js@10.7.3: {}
 
-  home-assistant-js-websocket@9.10.0: {}
+  home-assistant-js-websocket@9.11.0: {}
 
   hook-std@4.0.0: {}
 
