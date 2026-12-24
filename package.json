@@ -89,7 +89,7 @@
     "jest-environment-jsdom": "^30.4.1",
     "lint-staged": "^17.0.8",
     "prettier": "3.10.3",
-    "rollup": "^4.62.2",
+    "rollup": "^5.0.0",
     "rollup-plugin-html-literals": "^2.0.1",
     "rollup-plugin-serve": "^3.0.0",
     "semantic-release": "^26.0.0",
